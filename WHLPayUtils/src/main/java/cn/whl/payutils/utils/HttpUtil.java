@@ -1,14 +1,19 @@
 package cn.whl.payutils.utils;
 
 import java.io.BufferedReader;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.security.KeyStore;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+
+import javax.net.ssl.SSLContext;
 
 import org.apache.http.HttpEntity;
 import org.apache.http.HttpResponse;
@@ -22,6 +27,8 @@ import org.apache.http.client.methods.CloseableHttpResponse;
 import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPost;
 import org.apache.http.client.utils.URIBuilder;
+import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
+import org.apache.http.conn.ssl.SSLContexts;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.DefaultHttpClient;
@@ -208,6 +215,53 @@ public class HttpUtil {
         return null;
     }
 
+
+    /**
+     * 发送 XML 格式的 POST 请求，可选使用 PKCS12 商户证书（微信退款、企业付款等接口要求）。
+     *
+     * @param url          请求地址
+     * @param xml          请求体
+     * @param certPath     PKCS12 证书路径，为空时使用普通 HTTPS
+     * @param certPassword 证书密码
+     * @return 响应体
+     */
+    public static String doPostXml(String url, String xml, String certPath, String certPassword) throws Exception {
+        CloseableHttpClient httpClient;
+        if (certPath == null || certPath.trim().isEmpty()) {
+            httpClient = HttpClients.createDefault();
+        } else {
+            String password = certPassword == null ? "" : certPassword;
+            KeyStore keyStore = KeyStore.getInstance("PKCS12");
+            try (InputStream in = new FileInputStream(certPath)) {
+                keyStore.load(in, password.toCharArray());
+            }
+            SSLContext sslContext = SSLContexts.custom()
+                    .loadKeyMaterial(keyStore, password.toCharArray())
+                    .build();
+            SSLConnectionSocketFactory sslSocketFactory = new SSLConnectionSocketFactory(sslContext);
+            httpClient = HttpClients.custom().setSSLSocketFactory(sslSocketFactory).build();
+        }
+
+        try {
+            HttpPost httpPost = new HttpPost(url);
+            httpPost.setHeader("Accept", "text/xml");
+            httpPost.setHeader("Content-Type", "text/xml; charset=UTF-8");
+            httpPost.setEntity(new StringEntity(xml, "UTF-8"));
+
+            try (CloseableHttpResponse response = httpClient.execute(httpPost)) {
+                int status = response.getStatusLine().getStatusCode();
+                String body = response.getEntity() == null
+                        ? null
+                        : EntityUtils.toString(response.getEntity(), "UTF-8");
+                if (status != HttpStatus.SC_OK) {
+                    throw new IOException("请求失败，HTTP状态码：" + status + "，响应：" + body);
+                }
+                return body;
+            }
+        } finally {
+            httpClient.close();
+        }
+    }
 
     private static String entityToString(HttpEntity entity) throws IOException {
         String result = null;

@@ -1,41 +1,54 @@
 package cn.whl.payutils.common;
 
 import cn.whl.payutils.alipay.AliPay;
-import cn.whl.payutils.alipay.vo.agreement.AliPaySignIn;
-import cn.whl.payutils.alipay.vo.agreement.AliPaySignNotifyIn;
-import cn.whl.payutils.alipay.vo.close.AliPayCloseIn;
-import cn.whl.payutils.alipay.vo.create.AliPayCreateIn;
-import cn.whl.payutils.alipay.vo.pay.AliPayPayIn;
-import cn.whl.payutils.alipay.vo.pay.AliPayPayNotifyIn;
-import cn.whl.payutils.alipay.vo.payByMch.AliPayPayByMchIn;
-import cn.whl.payutils.alipay.vo.query.AliPayQueryIn;
-import cn.whl.payutils.alipay.vo.refund.AliPayRefundIn;
+import cn.whl.payutils.alipay.accountQuery.vo.AliPayAccountQueryIn;
+import cn.whl.payutils.alipay.sign.vo.AliPaySignIn;
+import cn.whl.payutils.alipay.sign.vo.AliPaySignNotifyIn;
+import cn.whl.payutils.alipay.close.vo.AliPayCloseIn;
+import cn.whl.payutils.alipay.close.vo.AliPayCloseNotifyIn;
+import cn.whl.payutils.alipay.create.vo.AliPayCreateIn;
+import cn.whl.payutils.alipay.pay.vo.AliPayPayIn;
+import cn.whl.payutils.alipay.pay.vo.AliPayPayNotifyIn;
+import cn.whl.payutils.alipay.payByMch.vo.AliPayPayByMchIn;
+import cn.whl.payutils.alipay.payByMch.vo.AliPayPayByMchNotifyIn;
+import cn.whl.payutils.alipay.payByMch.vo.AliPayPayByMchQueryIn;
+import cn.whl.payutils.alipay.query.vo.AliPayQueryIn;
+import cn.whl.payutils.alipay.refund.vo.AliPayRefundIn;
+import cn.whl.payutils.alipay.refund.vo.AliPayRefundNotifyIn;
+import cn.whl.payutils.alipay.refund.vo.AliPayRefundQueryIn;
 import cn.whl.payutils.enums.Platform;
 import cn.whl.payutils.common.accountQuery.AccountQueryIn;
 import cn.whl.payutils.common.accountQuery.AccountQueryOut;
-import cn.whl.payutils.common.agreement.SignIn;
-import cn.whl.payutils.common.agreement.SignNotifyIn;
-import cn.whl.payutils.common.agreement.SignNotifyResult;
-import cn.whl.payutils.common.agreement.SignOut;
+import cn.whl.payutils.common.sign.SignIn;
+import cn.whl.payutils.common.sign.SignNotifyIn;
+import cn.whl.payutils.common.sign.SignNotifyResult;
+import cn.whl.payutils.common.sign.SignOut;
 import cn.whl.payutils.common.close.CloseNotifyIn;
 import cn.whl.payutils.common.close.CloseNotifyResult;
 import cn.whl.payutils.common.pay.PayNotifyResult;
 import cn.whl.payutils.common.refund.RefundIn;
 import cn.whl.payutils.common.refund.RefundNotifyIn;
 import cn.whl.payutils.common.refund.RefundQueryOut;
-import cn.whl.payutils.wx.vo.WeChatCloseIn;
-import cn.whl.payutils.wx.vo.WeChatCreateIn;
-import cn.whl.payutils.wx.vo.WeChatPayNotify;
-import cn.whl.payutils.wx.vo.WeChatQueryIn;
+import cn.whl.payutils.wechatPay.accountQuery.WeChatAccountQueryIn;
+import cn.whl.payutils.wechatPay.close.WeChatCloseIn;
+import cn.whl.payutils.wechatPay.close.WeChatCloseNotify;
+import cn.whl.payutils.wechatPay.create.WeChatCreateIn;
+import cn.whl.payutils.wechatPay.payByMch.WeChatPayByMchNotify;
+import cn.whl.payutils.wechatPay.payByMch.WeChatPayByMchQueryIn;
+import cn.whl.payutils.wechatPay.pay.WeChatPayIn;
+import cn.whl.payutils.wechatPay.pay.WeChatPayNotify;
+import cn.whl.payutils.wechatPay.query.WeChatQueryIn;
+import cn.whl.payutils.wechatPay.refund.WeChatRefundNotify;
+import cn.whl.payutils.wechatPay.refund.WeChatRefundQueryIn;
 import cn.whl.payutils.common.create.CreateIn;
-import cn.whl.payutils.wx.WeChat;
+import cn.whl.payutils.wechatPay.WeChat;
 import cn.whl.payutils.common.create.CreateOut;
 import cn.whl.payutils.common.pay.PayIn;
 import cn.whl.payutils.common.pay.PayNotifyIn;
-import cn.whl.payutils.wx.vo.WeChatPayByMchIn;
-import cn.whl.payutils.wx.vo.WeChatRefundIn;
-import cn.whl.payutils.wx.vo.agreement.WeChatSignIn;
-import cn.whl.payutils.wx.vo.agreement.WeChatSignNotifyIn;
+import cn.whl.payutils.wechatPay.payByMch.WeChatPayByMchIn;
+import cn.whl.payutils.wechatPay.refund.WeChatRefundIn;
+import cn.whl.payutils.wechatPay.sign.WeChatSignIn;
+import cn.whl.payutils.wechatPay.sign.WeChatSignNotifyIn;
 
 /**
  * 订单工具类
@@ -75,6 +88,9 @@ public class PayUtils {
         if(in.getPlatform() == Platform.ALIPAY){
             AliPayPayIn payIn = (AliPayPayIn)in;
             return ALIPAY.pay(payIn);
+        }else if(in.getPlatform() == Platform.WECHAT){
+            WeChatPayIn payIn = (WeChatPayIn)in;
+            return WECHAT.pay(payIn);
         }
         
         return null;
@@ -141,6 +157,14 @@ public class PayUtils {
      * @throws java.lang.Exception
      */
     public static CloseNotifyResult closeNotify(CloseNotifyIn in) throws Exception{
+        if(in.getPlatform() == Platform.ALIPAY){
+            AliPayCloseNotifyIn notifyIn = (AliPayCloseNotifyIn)in;
+            return ALIPAY.closeNotify(notifyIn);
+        }else if(in.getPlatform() == Platform.WECHAT){
+            WeChatCloseNotify notifyIn = (WeChatCloseNotify)in;
+            return WECHAT.closeNotify(notifyIn);
+        }
+        
         return null;
     }
     
@@ -169,6 +193,14 @@ public class PayUtils {
      * @throws java.lang.Exception
      */
     public static RefundNotifyResult refundNotify(RefundNotifyIn in) throws Exception{
+        if(in.getPlatform() == Platform.ALIPAY){
+            AliPayRefundNotifyIn notifyIn = (AliPayRefundNotifyIn)in;
+            return ALIPAY.refundNotify(notifyIn);
+        }else if(in.getPlatform() == Platform.WECHAT){
+            WeChatRefundNotify notifyIn = (WeChatRefundNotify)in;
+            return WECHAT.refundNotify(notifyIn);
+        }
+        
         return null;
     }
     
@@ -179,6 +211,14 @@ public class PayUtils {
      * @throws java.lang.Exception
      */
     public static RefundQueryOut refundQuery(RefundQueryIn in) throws Exception{
+        if(in.getPlatform() == Platform.ALIPAY){
+            AliPayRefundQueryIn queryIn = (AliPayRefundQueryIn)in;
+            return ALIPAY.refundQuery(queryIn);
+        }else if(in.getPlatform() == Platform.WECHAT){
+            WeChatRefundQueryIn queryIn = (WeChatRefundQueryIn)in;
+            return WECHAT.refundQuery(queryIn);
+        }
+        
         return null;
     }
     
@@ -207,6 +247,14 @@ public class PayUtils {
      * @throws java.lang.Exception
      */
     public static PayByMchQueryOut payByMchQuery(PayByMchQueryIn in) throws Exception{
+        if(in.getPlatform() == Platform.ALIPAY){
+            AliPayPayByMchQueryIn queryIn = (AliPayPayByMchQueryIn)in;
+            return ALIPAY.payByMchQuery(queryIn);
+        }else if(in.getPlatform() == Platform.WECHAT){
+            WeChatPayByMchQueryIn queryIn = (WeChatPayByMchQueryIn)in;
+            return WECHAT.payByMchQuery(queryIn);
+        }
+        
         return null;
     }
     
@@ -217,6 +265,14 @@ public class PayUtils {
      * @throws java.lang.Exception
      */
     public static AccountQueryOut accountQuery(AccountQueryIn in) throws Exception{
+        if(in.getPlatform() == Platform.ALIPAY){
+            AliPayAccountQueryIn queryIn = (AliPayAccountQueryIn)in;
+            return ALIPAY.accountQuery(queryIn);
+        }else if(in.getPlatform() == Platform.WECHAT){
+            WeChatAccountQueryIn queryIn = (WeChatAccountQueryIn)in;
+            return WECHAT.accountQuery(queryIn);
+        }
+        
         return null;
     }
     
@@ -227,6 +283,14 @@ public class PayUtils {
      * @throws java.lang.Exception
      */
     public static PayByMchNotifyResult payByMchNotify(PayByMchNotifyIn in) throws Exception{
+        if(in.getPlatform() == Platform.ALIPAY){
+            AliPayPayByMchNotifyIn notifyIn = (AliPayPayByMchNotifyIn)in;
+            return ALIPAY.payByMchNotify(notifyIn);
+        }else if(in.getPlatform() == Platform.WECHAT){
+            WeChatPayByMchNotify notifyIn = (WeChatPayByMchNotify)in;
+            return WECHAT.payByMchNotify(notifyIn);
+        }
+        
         return null;
     }
     

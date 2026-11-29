@@ -119,10 +119,7 @@ public class JPAUtils {
         Pageable pageable = JPAUtils.getPageable(page.getCountOfOnePage(), page.getShowPage(), page.getOrderByParamName(), page.isDesc());
 
         org.springframework.data.domain.Page<T> ts = qs.query(pageable);
-
-        ThreadCommonArea.info("111===================================="+ ts.getTotalElements());
         page = PageUtils.getPage(page, (int) ts.getTotalElements());
-        ThreadCommonArea.info("222===================================="+ page.getTotalCount() + "||" + page.getTotalPage());
         List<S> responses = new ArrayList<>();
 
         for (T t : ts) {

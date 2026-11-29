@@ -1,26 +1,34 @@
 package cn.whl.payutils.alipay.vo;
 
+import java.util.Map;
+
 /**
  * alipay异步回调参数 公共参数部分
+ *
  * @author wuhailong
  */
-public class AliPayNotifyIn extends AliPay {
-    
+public class AliPayNotifyIn extends AliPayIn {
+
     private String notify_time;
-    
+
     private String notify_type;
-    
+
     private String notify_id;
-    
+
     private String app_id;
-    
+
     private String charset;
-    
+
     private String version;
-    
+
     private String sign_type;
-    
+
     private String sign;
+
+    /**
+     * 原始回调参数，验签时使用。处理回调时应把 request 中的全部参数放入该 Map。
+     */
+    private Map<String, String> params;
 
     public String getNotify_time() {
         return notify_time;
@@ -85,5 +93,12 @@ public class AliPayNotifyIn extends AliPay {
     public void setSign(String sign) {
         this.sign = sign;
     }
-    
+
+    public Map<String, String> getParams() {
+        return params;
+    }
+
+    public void setParams(Map<String, String> params) {
+        this.params = params;
+    }
 }

@@ -2,10 +2,10 @@ package cn.whl.payutils.common;
 
 import cn.whl.payutils.common.accountQuery.AccountQueryIn;
 import cn.whl.payutils.common.accountQuery.AccountQueryOut;
-import cn.whl.payutils.common.agreement.SignIn;
-import cn.whl.payutils.common.agreement.SignNotifyIn;
-import cn.whl.payutils.common.agreement.SignNotifyResult;
-import cn.whl.payutils.common.agreement.SignOut;
+import cn.whl.payutils.common.sign.SignIn;
+import cn.whl.payutils.common.sign.SignNotifyIn;
+import cn.whl.payutils.common.sign.SignNotifyResult;
+import cn.whl.payutils.common.sign.SignOut;
 import cn.whl.payutils.common.close.CloseNotifyIn;
 import cn.whl.payutils.common.close.CloseNotifyResult;
 import cn.whl.payutils.common.pay.PayNotifyResult;
@@ -32,6 +32,24 @@ import cn.whl.payutils.common.pay.PayNotifyIn;
  * @param <K_Close>
  * @param <T_CloseN>
  * @param <K_CloseN>
+ * @param <T6>
+ * @param <K6>
+ * @param <T7>
+ * @param <K7>
+ * @param <T8>
+ * @param <K8>
+ * @param <T9>
+ * @param <K9>
+ * @param <T10>
+ * @param <K10>
+ * @param <T11>
+ * @param <K11>
+ * @param <T12>
+ * @param <K12>
+ * @param <T13>
+ * @param <K13>
+ * @param <T_SingN>
+ * @param <K_SignN>
  */
 public interface Pay <
                     //创建
@@ -68,7 +86,7 @@ public interface Pay <
     
     /**
      * 支付
-     * @param createIn
+     * @param payIn
      * @return
      * @throws java.lang.Exception
      */
@@ -172,7 +190,7 @@ public interface Pay <
     
     /**
      * 签约回调
-     * @param signIn
+     * @param signNotifyIn
      * @return
      * @throws Exception
      */
