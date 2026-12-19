@@ -103,6 +103,21 @@ public class VerificateUtils {
     }
     
     /**
+     * 中文汉字、英文字母、数字校验（三者可混合，不能含其他字符）
+     * @param str
+     * @return
+     */
+    public static boolean isChineseOrLetterOrNumber(String str){
+        if(str == null || str.trim().length() == 0){
+            return false;
+        }
+        if(str.matches("[\\u4e00-\\u9fa5A-Za-z0-9]+")){
+            return true;
+        }
+        return false;
+    }
+    
+    /**
      * 邮箱校验
      * @param str
      * @return
@@ -172,6 +187,17 @@ public class VerificateUtils {
             return true;
         }
         return false;
+    }
+    
+    /**
+     * 取值范围校验（含两端）
+     * @param num
+     * @param min
+     * @param max
+     * @return 在范围内返回 true
+     */
+    public static boolean isInRange(int num, int min, int max){
+        return num >= min && num <= max;
     }
     
 }
