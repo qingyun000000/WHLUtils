@@ -1,4 +1,4 @@
-package cn.whl.commonutils.service.result.strategy;
+package cn.whl.commonutils.service.strategy;
 
 import cn.whl.commonutils.exception.CommonException;
 

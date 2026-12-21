@@ -6,4 +6,6 @@ package cn.whl.commonutils.security;
  */
 public enum Cypher {
     MD5,
+    AES_GCM,
+    RSA,
 }

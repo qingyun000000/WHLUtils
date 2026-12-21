@@ -19,7 +19,7 @@ public class CypherUtils {
         if(cypher == Cypher.MD5){
             return new MD5Cypher().encrypt(content);
         }
-        return new MD5Cypher().encrypt(content);
+        throw new UnsupportedOperationException("算法" + cypher + "需要密钥，请使用对应的CypherStrategory实现");
     }
     
     /**
@@ -33,6 +33,8 @@ public class CypherUtils {
         String ct = "";
         if(cypher == Cypher.MD5){
             ct = new MD5Cypher().encrypt(content);
+        }else{
+            throw new UnsupportedOperationException("算法" + cypher + "需要密钥，请使用对应的CypherStrategory实现");
         }
         return ct.equals(ciphertext);
     }
@@ -44,7 +46,7 @@ public class CypherUtils {
      * @return
      */
     public static String encrypt(String content, CypherStrategory cypher){
-        return cypher.decrypt(content);
+        return cypher.encrypt(content);
     }
     
     /**

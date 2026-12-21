@@ -1,4 +1,4 @@
-package cn.whl.commonutils.token;
+package cn.whl.commonutils.token.strategy;
 
 import cn.whl.commonutils.exception.CommonException;
 

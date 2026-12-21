@@ -1,4 +1,4 @@
-package cn.whl.commonutils.service.result.strategy;
+package cn.whl.commonutils.service.strategy;
 
 /**
  * 抽象策略角色——Controller层校验用户输入的策略

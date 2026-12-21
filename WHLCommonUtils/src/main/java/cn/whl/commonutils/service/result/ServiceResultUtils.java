@@ -1,10 +1,10 @@
 package cn.whl.commonutils.service.result;
 
 import cn.whl.commonutils.exception.CommonException;
-import cn.whl.commonutils.service.result.strategy.ActionResultStrategy;
-import cn.whl.commonutils.service.result.strategy.ActionStrategy;
-import cn.whl.commonutils.service.result.strategy.PermissionCheckStrategy;
-import cn.whl.commonutils.service.result.strategy.VerificationStrategy;
+import cn.whl.commonutils.service.strategy.ActionResultStrategy;
+import cn.whl.commonutils.service.strategy.ActionStrategy;
+import cn.whl.commonutils.service.strategy.PermissionCheckStrategy;
+import cn.whl.commonutils.service.strategy.VerificationStrategy;
 
 /**
  * Controller层返回ServiceResult的工具
